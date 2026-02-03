@@ -39,7 +39,7 @@ void writeInFile()
     const int size = 600;
     char buffer[size] = {};
     cout << "Enter something: " << endl;
-    cin >> buffer;
+    cin.getline(buffer, size);
 
     ofstream out("LogFile.txt", ios::app);
 
@@ -52,6 +52,25 @@ void writeInFile()
     cout << "Done!" << endl;
 
     m.unlock();
+}
+
+void findForbiddenWords()
+{
+    ifstream in("input.txt");
+    ifstream forb("forbidden.txt");
+    ofstream out("report.txt", ios::app);
+
+    if (in.is_open())
+    {
+        /*const int size = 600;
+        char buffer[size] = {};
+
+        while (in.getline(buffer, size))
+        {
+            cout << buffer << endl;
+        }*/
+        in.close();
+    }
 }
 
 int main()
